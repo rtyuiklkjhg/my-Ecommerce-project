@@ -1,0 +1,637 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>E-commerce Layout</title>
+<link rel="stylesheet" href="{% static 'css/first.css' %}">
+</head>
+
+<body>
+    <header>
+        
+        <div class="logo"><img  style="width: 77px; height: 77px;"  src="{% static 'images/logo-colored.png' %}" alt="Logo">
+</div>
+        <div class="search">
+            <input type="text" placeholder="Search" />
+            <select>
+                <option>All category</option>
+            </select>
+            <button>Search</button>
+        </div>
+        <div class="icons">
+
+            <div class="menuitem">
+              {% if user.is_authenticated %}
+    <a href="{% url 'logout' %}" class="profile-btn">
+        <img src="{% static 'images/account vector.png' %}" alt="user" />
+        <span>logout</span>
+    </a>
+{% else %}
+    <a href="{% url 'login' %}" class="profile-btn">
+        <img src="{% static 'images/account vector.png' %}" alt="user" />
+        <span>Login</span>
+    </a>
+    <a href="{% url 'register' %}" class="profile-btn">
+        <img src="{% static 'images/account vector.png' %}" alt="user" />
+        <span>Register</span>
+    </a>
+{% endif %}
+
+                
+            </div>
+            <div class="menuitem">
+                <a href="#">
+                    <img src="{%  static 'images/conversation vector.png' %}" alt="user">
+                    <span>Message</span>
+                </a>
+            </div>
+            <div class="menuitem">
+                <a href="#">
+                    <img src="{%   static 'images/heart vector.png '  %}" alt="user">
+                    <span>Orders</span>
+                </a>
+            </div>
+            <div class="menuitem">
+                <a href="#">
+                    <img src=" {%  static 'images/cart vector.png'%}" alt="user">
+                    <span>My cart</span>
+                </a>
+            </div>
+        </div>
+    </header>
+    <nav>
+        <div class="nav-left">
+   {% if user.is_authenticated %}
+    <a href="{% url 'product_list' %}">
+       
+ <img src="{% static 'images/Vector.png' %}" alt="menu" style="margin-right: 5px;"> All Categories</a>
+
+{% else %}
+    <a href="{% url 'login' %}?next={% url 'product_list' %}"> 
+ <img src="{% static 'images/Vector.png' %}" alt="menu" style="margin-right: 5px;"> All Categories</a>
+{% endif %}
+
+            <a href="webgridview.html">Hot offers</a>
+            <a href="#">Gift boxes</a>
+            <a href="#">Projects</a>
+            <a href="#">Menu item</a>
+            <a href="#">Help ▾</a>
+
+        </div>
+        <div class="dropdown">
+
+                <div class="lang-dropdown">
+
+                    <a href="#">
+
+                        <span>English, USD</span>
+                        <img src="{% static 'images/Vector (2).png'%}" alt="dropdown arrow" style="transform: rotate(180deg);">
+
+                    </a>
+
+                </div>
+
+                <div class="ship-dropdown">
+
+                    <a href="#">
+
+                        <span>Ship to </span>
+                        <img src="{% static 'images/icon.png'%}" alt="flag" style="margin-left: 10px;">
+                        <img src="{% static 'images/Vector (2).png'%}" alt="dropdown arrow" style="transform: rotate(180deg);">
+
+                    </a>
+
+                </div>
+    </nav>
+    <div class="main">
+   <div class="sidebar">
+  <a href="#"><div class="active">Automobiles</div></a>
+  <a href="#"><div>Clothes and wear</div></a>
+  <a href="#"><div>Home interiors</div></a>
+  <a href="#"><div>Computer and tech</div></a>
+  <a href="#"><div>Tools, equipments</div></a>
+  <a href="#"><div>Sports and outdoor</div></a>
+  <a href="#"><div>Animal and pets</div></a>
+  <a href="#"><div>Machinery tools</div></a>
+  <a href="#"><div>More category</div></a>
+</div>
+
+
+        <div class="hero">
+            <div class="image">
+                <img src="{% static 'images/banner.png' %}" alt="Banner Image" />
+                <h2>Latest trending <br><strong>Electronic items</strong></h2>
+                <button>Learn more</button>
+            </div>
+        </div>
+        <div class="right-panel">
+            <div class="panel-box">
+                <p>Hi, user <br>let’s get stated</p>
+                <button class="join">Join now</button>
+                <button class="login">Log in</button>
+            </div>
+            <div class="panel-box orange">
+                <p>Get US $10 off <br> with a new supplier</p>
+            </div>
+            <div class="panel-box blue">
+                <p>Send quotes with <br> supplier preferences</p>
+            </div>
+        </div>
+    </div>
+    <div class="deals-section">
+        <div class="deals-left">
+            <h2>Deals and offers</h2>
+            <p>Hygiene equipments</p>
+            <div class="countdown">
+                <div class="time-box">
+                    <strong>04</strong>
+                    <span>Days</span>
+                </div>
+                <div class="time-box">
+                    <strong>13</strong>
+                    <span>Hour</span>
+                </div>
+                <div class="time-box">
+                    <strong>34</strong>
+                    <span>Min</span>
+                </div>
+                <div class="time-box">
+                    <strong>56</strong>
+                    <span>Sec</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="deals-right">
+            <div class="product-card">
+                <img src="{% static 'images/image 35.png'%}" alt="Smart Watch">
+                <p>Smart watches</p>
+                <span class="discount">-25%</span>
+            </div>
+            <div class="product-card">
+                <img src="{% static 'images/image 34.png'%}" alt="Laptop">
+                <p>Laptops</p>
+                <span class="discount">-15%</span>
+            </div>
+            <div class="product-card">
+                <img src="{% static 'images/image 29.png'%}" alt="GoPro Camera">
+                <p>GoPro cameras</p>
+                <span class="discount">-40%</span>
+            </div>
+            <div class="product-card">
+                <img src="{% static 'images/image 28.png'%}" alt="Headphones">
+                <p>Headphones</p>
+                <span class="discount">-25%</span>
+            </div>
+            <div class="product-card">
+                <img src="{% static 'images/image 23.png'%}" alt="Canon Camera">
+                <p>Canon cameras</p>
+                <span class="discount">-25%</span>
+            </div>
+        </div>
+    </div>
+
+
+
+    <div class="grid-container">
+        <div class="left-box"style="background-image: url('{% static 'images/image 92.png' %}')"
+>
+            <div class="overlay-content">
+                <h3>Home and outdoor</h3>
+                <button>Source now</button>
+            </div>
+        </div>
+
+        <div class="right-grid">
+            <div class="item-card">
+                <div class="item-info">
+                    <div class="title">Soft chairs</div>
+                    <div class="price">From USD 19</div>
+                </div>
+                <img src="{% static 'images/rasm.png'%}" />
+
+            </div>
+            <div class="item-card">
+                <div class="item-info">
+                    <div class="title">Sofa & chair</div>
+                    <div class="price">From USD 19</div>
+                </div>
+                <img src="{% static 'images/image 94.png'%}" />
+
+            </div>
+            <div class="item-card">
+                <div class="item-info">
+                    <div class="title">Kitchen dishes</div>
+                    <div class="price">From USD 19</div>
+                </div>
+                <img src="{% static 'images/image 93.png'%}" />
+
+            </div>
+            <div class="item-card">
+                <div class="item-info">
+                    <div class="title">Smart watches</div>
+                    <div class="price">From USD 19</div>
+                </div>
+                <img src="{% static 'images/image 90.png'%}" />
+
+            </div>
+            <div class="item-card">
+                <div class="item-info">
+                    <div class="title">Kitchen mixer</div>
+                    <div class="price">From USD 100</div>
+                </div>
+                <img src="{% static 'images/9.png'%}" />
+
+            </div>
+            <div class="item-card">
+                <div class="item-info">
+
+                    <div class="title">Blenders</div>
+                    <div class="price">From USD 30</div>
+                </div>
+                <img src="{% static 'images/image 87.png'%}" />
+
+            </div>
+            <div class="item-card">
+                <div class="item-info">
+                    <div class="title">Home appliance</div>
+                    <div class="price">From USD 19</div>
+                </div>
+                <img src="{% static 'images/bag.png' %}" />
+
+            </div>
+            <div class="item-card">
+                <div class="item-info">
+                    <div class="title">Coffee maker</div>
+                    <div class="price">From USD 19</div>
+                </div>
+                <img src="{% static 'images/4.png'%}" />
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Second Row -->
+    <div class="grid-container">
+       <div class="left-box"style="background-image: url('{% static 'images/image 98.png' %}')"
+>
+            <div class="overlay-content">
+                <h3>Consumer electronics and gadgets</h3>
+                <button>Source now</button>
+            </div>
+        </div>
+        <div class="right-grid">
+            <div class="item-card">
+                <div class="item-info">
+                    <div class="title">Smart watches</div>
+                    <div class="price">From USD 19</div>
+                </div>
+                <img src="{% static 'images/image 35.png' %}" />
+
+            </div>
+            <div class="item-card">
+                <div class="item-info">
+                    <div class="title">Cameras</div>
+                    <div class="price">From USD 89</div>
+                </div>
+                <img src="{% static 'images/image 28.png' %}" />
+
+            </div>
+            <div class="item-card">
+                <div class="item-info">
+                    <div class="title">Headphones</div>
+                    <div class="price">From USD 19</div>
+                </div>
+                <img src="{% static 'images/image 86.png' %}"/>
+
+            </div>
+            <div class="item-card">
+                <div class="item-info">
+                    <div class="title">Smart watches</div>
+                    <div class="price">From USD 89</div>
+                </div>
+                <img src="{% static 'images/image 85.png' %}" />
+
+
+
+            </div>
+
+            <div class="item-card">
+                <div class="item-info">
+                    <div class="title">Gaming set</div>
+                    <div class="price">From USD 35</div>
+                </div>
+                <img src="{% static 'images/image 29.png' %}" />
+
+
+            </div>
+
+            <div class="item-card">
+                <div class="item-info">
+                    <div class="title">Laptops & PC</div>
+                    <div class="price">From USD 340</div>
+                </div>
+                <img src="{% static 'images/image 34.png'%}" />
+
+            </div>
+            <div class="item-card">
+                <div class="item-info">
+                    <div class="title">Smartphones</div>
+                    <div class="price">From USD 19</div>
+
+                </div>
+                <img src="{% static 'images/image 32.png'%}" />
+
+            </div>
+
+            <div class="item-card">
+                <div class="item-info">
+                    <div class="title">Electric kattle</div>
+                    <div class="price">From USD 240</div>
+
+                </div>
+                <img src="{% static 'images/image 33.png'%}" />
+
+            </div>
+
+        </div>
+    </div>
+
+    <div class="main-banner">
+        <div class="banner-text">
+            <h2>An easy way to send requests to all suppliers</h2>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt.</p>
+        </div>
+        <div class="quote-form">
+            <h3>Send quote to suppliers</h3>
+            <input type="text" placeholder="What item you need?">
+            <textarea placeholder="Type more details"></textarea>
+            <div style="display: flex; gap: 10px;">
+                <input type="text" placeholder="Quantity">
+                <select>
+                    <option>Pcs</option>
+                    <option>Kg</option>
+                    <option>Box</option>
+                </select>
+            </div>
+            <button>Send Inquiry</button>
+        </div>
+    </div>
+
+
+    <div class="recommended-section">
+        <h3>Recommended items</h3>
+        <div class="item-grid">
+            <div class="item-card1">
+                <img src="{% static 'images/Bitmap.png'%}" alt="Shirt">
+                <div class="item-price">$10.30</div>
+                <div class="item-desc">T-shirts with multiple colors, for men</div>
+            </div>
+            <div class="item-card1">
+                <img src="{% static 'images/2 1.png'%}" alt="Jacket">
+                <div class="item-price">$10.30</div>
+                <div class="item-desc">Jeans shorts for men blue color</div>
+            </div>
+            <div class="item-card1">
+                <img src="{% static 'images/image 30.png'%}" alt="Coat">
+                <div class="item-price">$12.50</div>
+                <div class="item-desc">Brown winter coat medium size</div>
+            </div>
+            <div class="item-card1">
+                <img src="{% static 'images/image 24.png'%}" alt="Wallet">
+                <div class="item-price">$34.00</div>
+                <div class="item-desc">Jeans bag for travel for men</div>
+            </div>
+            <div class="item-card1">
+                <img src="{% static 'images/image 26.png'%}" alt="Bag">
+                <div class="item-price">$99.00</div>
+                <div class="item-desc">Leather wallet</div>
+            </div>
+            <div class="item-card1">
+                <img src="{% static 'images/bitman1.png'%}" alt="Camera">
+                <div class="item-price">$9.99</div>
+                <div class="item-desc">Canon camera black, 100x zoom</div>
+            </div>
+            <div class="item-card1">
+                <img src="{% static 'images/image 86.png'%}" alt="Headphones">
+                <div class="item-price">$8.99</div>
+                <div class="item-desc">Headset for gaming black with mic</div>
+            </div>
+            <div class="item-card1">
+                <img src="{% static 'images/image 26.png'%}" alt="Smartwatch">
+                <div class="item-price">$10.30</div>
+                <div class="item-desc">Smartwatch silver color modern</div>
+            </div>
+            <div class="item-card1">
+                <img src="{% static 'images/image 90.png'%}" alt="Pot">
+                <div class="item-price">$10.30</div>
+                <div class="item-desc">Blue wallet for men leather metarial</div>
+            </div>
+            <div class="item-card1">
+                <img src="{% static 'images/image 85.png'%}" alt="Kettle">
+                <div class="item-price">$80.95</div>
+                <div class="item-desc">Jeans bag for travel for men</div>
+            </div>
+        </div>
+    </div>
+    <div class="container">
+
+        <h2>Our extra services</h2>
+        <div class="services">
+            <div class="service-card">
+                <img src="{% static 'images/image 108.png'%}" alt="Service">
+                <p>Source from Industry Hubs</p>
+                <div class="icon">🔍</div>
+            </div>
+            <div class="service-card">
+                <img src="{% static 'images/image 104.png'%}" alt="Service">
+                <p>Customize Your Products</p>
+                <div class="icon">🗂️</div>
+            </div>
+            <div class="service-card">
+                <img src="{% static 'images/image 106.png'%}" alt="Service">
+                <p>Fast, reliable shipping by ocean or air</p>
+                <div class="icon">⬇️</div>
+            </div>
+            <div class="service-card">
+                <img src="{% static 'images/image 107.png'%}" alt="Service">
+                <p>Product monitoring and inspection</p>
+                <div class="icon">🛡️</div>
+            </div>
+        </div>
+
+        <div class="suppliers">
+            <h3>Suppliers by region</h3>
+            <div class="regions-grid">
+                <div class="region">
+                    <img src="https://flagcdn.com/w40/ae.png" alt="">
+                    <div class="region-info">
+                        <div class="country">Arabic Emirates</div>
+                        <div class="domain">shopname.ae</div>
+                    </div>
+                </div>
+                <div class="region">
+                    <img src="https://flagcdn.com/w40/au.png" alt="">
+                    <div class="region-info">
+                        <div class="country">Australia</div>
+                        <div class="domain">shopname.ae</div>
+                    </div>
+                </div>
+                <div class="region">
+                    <img src="https://flagcdn.com/w40/us.png" alt="">
+                    <div class="region-info">
+                        <div class="country">United States</div>
+                        <div class="domain">shopname.ae</div>
+                    </div>
+                </div>
+                <div class="region">
+                    <img src="https://flagcdn.com/w40/ru.png" alt="">
+                    <div class="region-info">
+                        <div class="country">Russia</div>
+                        <div class="domain">shopname.ru</div>
+                    </div>
+                </div>
+                <div class="region">
+                    <img src="https://flagcdn.com/w40/it.png" alt="">
+                    <div class="region-info">
+                        <div class="country">Italy</div>
+                        <div class="domain">shopname.it</div>
+                    </div>
+                </div>
+                <div class="region">
+                    <img src="https://flagcdn.com/w40/dk.png" alt="">
+                    <div class="region-info">
+                        <div class="country">Denmark</div>
+                        <div class="domain">denmark.com.dk</div>
+                    </div>
+                </div>
+                <div class="region">
+                    <img src="https://flagcdn.com/w40/fr.png" alt="">
+                    <div class="region-info">
+                        <div class="country">France</div>
+                        <div class="domain">shopname.fr</div>
+                    </div>
+                </div>
+                <div class="region">
+                    <img src="https://flagcdn.com/w40/ae.png" alt="">
+                    <div class="region-info">
+                        <div class="country">Arabic Emirates</div>
+                        <div class="domain">shopname.ae</div>
+                    </div>
+                </div>
+                <div class="region">
+                    <img src="https://flagcdn.com/w40/cn.png" alt="">
+                    <div class="region-info">
+                        <div class="country">China</div>
+                        <div class="domain">shopname.ae</div>
+                    </div>
+                </div>
+                <div class="region">
+                    <img src="https://flagcdn.com/w40/gb.png" alt="">
+                    <div class="region-info">
+                        <div class="country">Great Britain</div>
+                        <div class="domain">shopname.co.uk</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+        <!-- Newsletter -->
+        <div class="newsletter">
+            <h4>Subscribe on our newsletter</h4>
+            <p>Get daily news on upcoming offers from many suppliers all over the world</p>
+            <form>
+                <input type="email" placeholder="✉️ Email" required>
+                <button type="submit">Subscribe</button>
+            </form>
+        </div>
+    </div>
+
+
+
+    <footer class="footer">
+        <div class="footer-top">
+            <div class="footer-brand">
+                <div class="logo">
+                    <img style="width: 77px;height:50px;" src="{% static 'images/logo-colored.png'%}" alt="Brand" />
+
+                </div>
+                <p>Best information about the company goes here but now lorem ipsum is</p>
+                <div class="social-icons">
+                    <img src="{% static 'images/Fill 183.png'%}" alt="Facebook">
+                    <img src="{% static 'images/Fill 184.png'%}" alt="Twitter">
+                    <img src="{% static 'images/Fill 209.png'%}" alt="LinkedIn">
+                    <img src="{% static 'images/Combined Shape.png'%}" alt="Instagram">
+                    <img src=" {% static 'images/Combined.png'%}" alt="YouTube">
+                </div>
+            </div>
+
+            <div class="footer-links">
+                <div>
+                    <h4>About</h4>
+                    <ul>
+                        <li>About Us</li>
+                        <li>Find store</li>
+                        <li>Categories</li>
+                        <li>Blogs</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Partnership</h4>
+                    <ul>
+                        <li>About Us</li>
+                        <li>Find store</li>
+                        <li>Categories</li>
+                        <li>Blogs</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Information</h4>
+                    <ul>
+                        <li>Help Center</li>
+                        <li>Money Refund</li>
+                        <li>Shipping</li>
+                        <li>Contact us</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>For users</h4>
+                    <ul>
+                        <li>Login</li>
+                        <li>Register</li>
+                        <li>Settings</li>
+                        <li>My Orders</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Get app</h4>
+                    <img class="store-btn"
+                        src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg"
+                        alt="Play Store">
+                    <img class="store-btn"
+                        src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg"
+                        alt="Play Store">
+                </div>
+            </div>
+        </div>
+    </footer>
+    <footer>
+        <div class="footer-bottom">
+            <span>© 2023 Ecommerce.</span>
+            <div class="lang-select">
+                <img src="https://flagcdn.com/w20/us.png" alt="English" />
+                <span>English</span>
+            </div>
+        </div>
+    </footer>
+
+
+
+</body>
+
+</html>

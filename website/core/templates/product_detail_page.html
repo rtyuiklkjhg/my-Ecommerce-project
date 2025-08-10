@@ -1,0 +1,282 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ product.title }}</title>
+    <link rel="stylesheet" href="{% static 'css/test.css' %}">
+</head>
+<body>
+
+<header>
+    <div class="logo">
+        <img style="width: 77px; height: 34px;" src="{% static 'images/logo-colored.png' %}">
+    </div>
+    <div class="search">
+        <input type="text" placeholder="Search" />
+        <select>
+            <option>All category</option>
+        </select>
+        <button>Search</button>
+    </div>
+    <div class="icons">
+        <div class="menuitem">
+               {% if user.is_authenticated %}
+    <a href="{% url 'logout' %}" class="profile-btn">
+        <img src="{% static 'images/account vector.png' %}" alt="user" />
+        <span>logout</span>
+    </a>
+{% else %}
+    <a href="{% url 'login' %}" class="profile-btn">
+        <img src="{% static 'images/account vector.png' %}" alt="user" />
+        <span>Login</span>
+    </a>
+    <a href="{% url 'register' %}" class="profile-btn">
+        <img src="{% static 'images/account vector.png' %}" alt="user" />
+        <span>Register</span>
+    </a>
+{% endif %}
+        </div>
+        <div class="menuitem">
+            <a href="test.html"><img src="{% static 'images/conversation vector.png' %}" alt="user"><span>Message</span></a>
+        </div>
+        <div class="menuitem">
+            <a href="#"><img src="{% static 'images/heart vector.png' %}" alt="user"><span>Orders</span></a>
+        </div>
+        <div class="menuitem">
+            <a href="#"><img src="{% static 'images/cart vector.png' %}" alt="user"><span>My cart</span></a>
+        </div>
+    </div>
+</header>
+
+<nav>
+    <div class="nav-left">
+        <a href="#"><img src="{% static 'images/Vector.png' %}" alt="menu" style="margin-right: 5px;"> All category</a>
+        <a href="#">Hot offers</a>
+        <a href="#">Gift boxes</a>
+        <a href="#">Projects</a>
+        <a href="#">Menu item</a>
+        <a href="#">Help ▾</a>
+    </div>
+    <div class="dropdown">
+        <div class="lang-dropdown">
+            <a href="#"><span>English, USD</span><img src="{% static 'images/Vector (2).png' %}" style="transform: rotate(180deg);"></a>
+        </div>
+        <div class="ship-dropdown">
+            <a href="#"><span>Ship to </span><img src="{% static 'images/icon.png' %}" style="margin-left: 10px;"><img src="{% static 'images/Vector (2).png' %}" style="transform: rotate(180deg);"></a>
+        </div>
+    </div>
+</nav>
+
+<div class="breadcrumbs">
+    <div class="bredbox">Home > Clothings > Men’s wear > Summer clothing</div>
+</div>
+
+<div class="product-detail-container">
+    <div class="product-image">
+        <img src="{{ product.image.url }}" alt="{{ product.title }}">
+    </div>
+    <div class="product-info">
+        <h1>{{ product.title }}</h1>
+        <p class="price">${{ product.price }}</p>
+        {% if product.old_price %}
+            <p class="old-price">${{ product.old_price }}</p>
+        {% endif %}
+        <p>{{ product.description }}</p>
+        <p>Rating: ★ {{ product.rating }}</p>
+
+{% if cart_item %}
+    <!-- Increase / Decrease buttons -->
+    <form action="{% url 'update_cart_quantity' cart_item.id %}" method="post">
+        {% csrf_token %}
+        <button type="submit" name="action" value="decrease">-</button>
+        <span>{{ cart_item.quantity }}</span>
+        <button type="submit" name="action" value="increase">+</button>
+    </form>
+{% else %}
+    <!-- Add to Cart -->
+    <form action="{% url 'add_to_cart' product.id %}" method="post">
+        {% csrf_token %}
+        <input type="number" name="quantity" value="1" min="1">
+        <button type="submit">Add to Cart</button>
+    </form>
+{% endif %}
+
+
+</div>  
+ </div>
+</div>
+
+
+
+<div class="main-container">
+
+    <div class="descriptionbox">
+      <div class="tabs">
+        <div>Description</div>
+        <div>Reviews</div>
+        <div>Shipping</div>
+        <div>About seller</div>
+      </div>
+
+      <div class="left-content">
+        <div class="description-text">
+         Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.  Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, 
+Quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. 
+        </div>
+
+        <table class="specs-table">
+          <tr><td>Model</td><td>#8786867</td></tr>
+          <tr><td>Style</td><td>Classic style</td></tr>
+          <tr><td>Certificate</td><td>ISO-898921212</td></tr>
+          <tr><td>Size</td><td>34mm x 450mm x 19mm</td></tr>
+          <tr><td>Memory</td><td>36GB RAM</td></tr>
+        </table>
+
+        <ul class="features">
+          <li>Some great feature name here</li>
+          <li>Lorem ipsum dolor sit amet, consectetur</li>
+          <li>Duis aute irure dolor in reprehenderit</li>
+          <li>Some great feature name here.</li>
+        </ul>
+      </div>
+    </div>
+
+    
+    <div class="right-sidebar">
+      <h4>You may like</h4>
+
+      <div class="sidebar-product">
+        <img src="{%  static 'images/image 30.png'%}" />
+        <p>Men Blazers Sets<br>$7.00 - $99.50</p>
+      </div>
+
+      <div class="sidebar-product">
+        <img src="{%  static 'images/Bitmap.png'%}" />
+        <p>Men Shirt Sleeve<br>$7.00 - $99.50</p>
+      </div>
+
+      <div class="sidebar-product">
+        <img src="{%  static 'images/2 1.png'%}" />
+        <p>Apple Watch Series<br>$7.00 - $99.50</p>
+      </div>
+
+      <div class="sidebar-product">
+        <img src="{%  static 'images/image 25.png'%}" />
+        <p>Basketball Crew Socks<br>$7.00 - $99.50</p>
+      </div>
+
+      <div class="sidebar-product">
+        <img src="{%  static 'images/image 26.png'%}" />
+        <p>New Summer Men's T-Shirts<br>$7.00 - $99.50</p>
+      </div>
+    </div>
+
+  </div>
+
+
+
+  
+    <div class="related-products-wrapper">
+  <div class="related-products">
+    <h3>Related products</h3>
+    <div class="product-list1">
+      <div class="product-item1">
+        <img src="{%  static 'images/image 24.png'%}" />
+          <p>Xiaomi Redmi 8 Original<br>$32.00–$40.00</p>
+        </div>
+        <div class="product-item1">
+          <img src="{%  static 'images/image 35.png'%}" />
+          <p>Xiaomi Redmi 8 Original<br>$32.00–$40.00</p>
+        </div>
+        <div class="product-item1">
+          <img src="{%  static 'images/image 86.png'%}" />
+          <p>Xiaomi Redmi 8 Original<br>$32.00–$40.00</p>
+        </div>
+        <div class="product-item1">
+          <img src="{%  static 'images/bitman1.png'%}" />
+          <p>Xiaomi Redmi 8 Original<br>$32.00–$40.00</p>
+        </div>
+        <div class="product-item1">
+          <img src="{%  static 'images/image 85.png'%}" />
+          <p>Xiaomi Redmi 8 Original<br>$32.00–$40.00</p>
+        </div>
+        <div class="product-item1">
+          <img src="{%  static 'images/bag.png'%}" />
+          <p>Xiaomi Redmi 8 Original<br>$32.00–$40.00</p>
+        </div>
+      </div>
+    </div>
+      
+    </div>
+
+
+     <!-- Discount Banner -->
+    <div class="discount-banner">
+      <div>
+        <strong>Super discount on more than 100 USD</strong><br/>
+        Have you ever finally just write dummy info
+      </div>
+      <button>Shop now</button>
+    </div>
+  </div>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="footer-top">
+        <div class="footer-brand">
+            <div class="logo">
+                <img style="width: 77px;height:21px;" src="{% static 'images/logo-colored.png' %}" alt="Brand" />
+            </div>
+            <p>Best information about the company goes here but now lorem ipsum is</p>
+            <div class="social-icons">
+                <img src="{% static 'images/Fill 183.png' %}" alt="Facebook" style="width: 24px; height: 24px;">
+                <img src="{% static 'images/Fill 184.png' %}" alt="Twitter">
+                <img src="{% static 'images/Fill 209.png' %}" alt="LinkedIn">
+                <img src="{% static 'images/Combined Shape.png' %}" alt="Instagram">
+                <img src="{% static 'images/Combined.png' %}" alt="YouTube">
+            </div>
+        </div>
+        <div class="footer-links">
+            <div>
+                <h4>About</h4>
+                <ul><li>About Us</li><li>Find store</li><li>Categories</li><li>Blogs</li></ul>
+            </div>
+            <div>
+                <h4>Partnership</h4>
+                <ul><li>About Us</li><li>Find store</li><li>Categories</li><li>Blogs</li></ul>
+            </div>
+            <div>
+                <h4>Information</h4>
+                <ul><li>Help Center</li><li>Money Refund</li><li>Shipping</li><li>Contact us</li></ul>
+            </div>
+            <div>
+                <h4>For users</h4>
+                <ul><li>Login</li><li>Register</li><li>Settings</li><li>My Orders</li></ul>
+            </div>
+               <div>
+                    <h4>Get app</h4>
+                    <img class="store-btn"
+                        src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg"
+                        alt="Play Store">
+                    <img class="store-btn"
+                        src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg"
+                        alt="Play Store">
+                </div>
+        </div>
+    </div>
+</footer>
+
+<footer>
+    <div class="footer-bottom">
+        <span>© 2023 Ecommerce.</span>
+        <div class="lang-select">
+            <img src="https://flagcdn.com/w20/us.png" alt="English" />
+            <span>English</span>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>

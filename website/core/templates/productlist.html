@@ -1,0 +1,236 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products</title>
+    <link rel="stylesheet" href="{% static 'css/listproduct.css' %}">
+</head>
+<body>
+<header>
+    <div class="logo">
+        <img style="width: 77px; height: 34px;" src="{% static 'images/logo-colored.png' %}">
+    </div>
+    <div class="search">
+        <input type="text" placeholder="Search" />
+        <select>
+            <option>All category</option>
+        </select>
+        <button>Search</button>
+    </div>
+    <div class="icons">
+        <div class="menuitem">
+            <a href="#"><img src="{% static 'images/account vector.png' %}" alt="user"><span>Profile</span></a>
+        </div>
+        <div class="menuitem">
+            <a href="test.html"><img src="{% static 'images/conversation vector.png' %}" alt="user"><span>Message</span></a>
+        </div>
+        <div class="menuitem">
+            <a href="#"><img src="{% static 'images/heart vector.png' %}" alt="user"><span>Orders</span></a>
+        </div>
+        <div class="menuitem">
+            <a href="#"><img src="{% static 'images/cart vector.png' %}" alt="user"><span>My cart</span></a>
+        </div>
+    </div>
+</header>
+
+<nav>
+    <div class="nav-left">
+        <a href="#"><img src="{% static 'images/Vector.png' %}" alt="menu" style="margin-right: 5px;"> All category</a>
+        <a href="#">Hot offers</a>
+        <a href="#">Gift boxes</a>
+        <a href="#">Projects</a>
+        <a href="#">Menu item</a>
+        <a href="#">Help ▾</a>
+    </div>
+    <div class="dropdown">
+        <div class="lang-dropdown">
+            <a href="#"><span>English, USD</span><img src="{% static 'images/Vector (2).png' %}" style="transform: rotate(180deg);"></a>
+        </div>
+        <div class="ship-dropdown">
+            <a href="#"><span>Ship to </span><img src="{% static 'images/icon.png' %}" style="margin-left: 10px;"><img src="{% static 'images/Vector (2).png' %}" style="transform: rotate(180deg);"></a>
+        </div>
+    </div>
+</nav>
+
+<div class="breadcrumbs">
+    <div class="bredbox">Home > Clothings > Men’s wear > Summer clothing</div>
+</div>
+
+<div class="container">
+    <!-- Sidebar -->
+    <div class="sidebar">
+
+  <!-- Category Filter -->
+  <div class="filter-group">
+    <h4>Category</h4>
+    {% for category in categories %}
+      <label><input type="checkbox" {% if category.selected %}checked{% endif %}> {{ category.name }}</label>
+    {% endfor %}
+    <p><a href="#">see all</a></p>
+  </div>
+
+  <!-- Brands Filter -->
+  <div class="filter-group">
+    <h4>Brands</h4>
+    {% for brand in brands %}
+      <label><input type="checkbox" {% if brand.selected %}checked{% endif %}> {{ brand.name }}</label>
+    {% endfor %}
+    <p><a href="#">see all</a></p>
+  </div>
+
+  <!-- Features Filter -->
+  <div class="filter-group">
+    <h4>Features</h4>
+    {% for feature in features %}
+      <label><input type="checkbox" {% if feature.selected %}checked{% endif %}> {{ feature.name }}</label>
+    {% endfor %}
+    <p><a href="#">see all</a></p>
+  </div>
+
+  <!-- Static Sections -->
+  <div class="pricediv">
+    <p>price range</p>
+    <hr>
+    <p>Condition</p>
+    <hr>
+    <p>Ratings</p>
+    <hr>
+    <p>Manufacturer</p>
+  </div>
+
+</div>
+
+    <!-- Main Content -->
+    <div class="main">
+        <div class="top-bar">
+            <div class="tags1">
+                <div class="tags">
+                    <div>{{ total_products }} items in <b>{{ category }}</b></div>
+                </div>
+                <div class="filters">
+                    <label><input type="checkbox"> Verified only</label>
+                    <select>
+                        <option>Featured</option>
+                        <option>Newest</option>
+                    </select>
+                </div>
+            </div>
+            <div class="tags1">
+                <div class="tags">
+                    {% for tag in selected_tags %}
+                        <span class="tag">{{ tag }}</span>
+                    {% endfor %}
+                    <span class="tag" style="color: red;">Clear all</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid">
+            {% for product in products %}
+          <div class="card">
+    <a href="{% url 'product_detail' product.id %}">
+        <img src="{{ product.image.url }}" alt="product">
+    </a>
+    <div class="price">${{ product.price }} {% if product.old_price %}<span class="old-price">${{ product.old_price }}</span>{% endif %}</div>
+    <div class="stars">★ {{ product.rating }}</div>
+    <div class="title">{{ product.title }}</div>
+    <div class="wishlist">♡</div>
+</div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<!-- Pagination -->
+<div class="pagination-container">
+    <div class="dropdown">
+        <select>
+            <option>Show 10</option>
+            <option>Show 20</option>
+            <option>Show 50</option>
+        </select>
+    </div>
+
+    <div class="pagination">
+        {% if products.has_previous %}
+            <a href="?page={{ products.previous_page_number }}">&lt;</a>
+        {% endif %}
+        {% for num in products.paginator.page_range %}
+            <a href="?page={{ num }}" {% if products.number == num %}class="active"{% endif %}>{{ num }}</a>
+        {% endfor %}
+        {% if products.has_next %}
+            <a href="?page={{ products.next_page_number }}">&gt;</a>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Newsletter -->
+<div class="newsletter">
+    <h4>Subscribe on our newsletter</h4>
+    <p>Get daily news on upcoming offers from many suppliers all over the world</p>
+    <form>
+        <input type="email" placeholder="✉️ Email" required>
+        <button type="submit">Subscribe</button>
+    </form>
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="footer-top">
+        <div class="footer-brand">
+            <div class="logo">
+                <img style="width: 77px;height:21px;" src="{% static 'images/logo-colored.png' %}" alt="Brand" />
+            </div>
+            <p>Best information about the company goes here but now lorem ipsum is</p>
+            <div class="social-icons">
+                <img src="{% static 'images/Fill 183.png' %}" alt="Facebook" style="width: 24px; height: 24px;">
+                <img src="{% static 'images/Fill 184.png' %}" alt="Twitter">
+                <img src="{% static 'images/Fill 209.png' %}" alt="LinkedIn">
+                <img src="{% static 'images/Combined Shape.png' %}" alt="Instagram">
+                <img src="{% static 'images/Combined.png' %}" alt="YouTube">
+            </div>
+        </div>
+        <div class="footer-links">
+            <div>
+                <h4>About</h4>
+                <ul><li>About Us</li><li>Find store</li><li>Categories</li><li>Blogs</li></ul>
+            </div>
+            <div>
+                <h4>Partnership</h4>
+                <ul><li>About Us</li><li>Find store</li><li>Categories</li><li>Blogs</li></ul>
+            </div>
+            <div>
+                <h4>Information</h4>
+                <ul><li>Help Center</li><li>Money Refund</li><li>Shipping</li><li>Contact us</li></ul>
+            </div>
+            <div>
+                <h4>For users</h4>
+                <ul><li>Login</li><li>Register</li><li>Settings</li><li>My Orders</li></ul>
+            </div>
+               <div>
+                    <h4>Get app</h4>
+                    <img class="store-btn"
+                        src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg"
+                        alt="Play Store">
+                    <img class="store-btn"
+                        src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg"
+                        alt="Play Store">
+                </div>
+        </div>
+    </div>
+</footer>
+
+<footer>
+    <div class="footer-bottom">
+        <span>© 2023 Ecommerce.</span>
+        <div class="lang-select">
+            <img src="https://flagcdn.com/w20/us.png" alt="English" />
+            <span>English</span>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>
